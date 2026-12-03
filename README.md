@@ -1,7 +1,7 @@
 # Solutions to Advent of Code 2026, done entirely in the Rust type system.
 ## Fundamentals
 The rust type system is Turing complete. It writes as a functional, dynamically typed, Haskell-like language.
-Opaque values can be instantiated with ```struct V```, and recursive values with ```struct R<X>(PhantomData<X>)```.
+Opaque values can be instantiated with ```struct V```, and recursive values with ```struct R<X>(PhantomData<X>)``` (PhantomData prevents the compiler from complaining about an unused type variable).
 As there are no meta-types, all values essentially have the same type. Thus, the recursive values can hold anything, and it is up to the constructor to supply the right type of thing.
 To create functions, we use traits. To illustrate, here is a simple implementation of the Peano integers, with an increment function.
 ```
@@ -18,6 +18,7 @@ impl IncT for Succ<N> {
 type Inc<N> = <N as IncT>::Out;
 ```
 We can branch via pattern matching at a function boundary, and loop via recursion. This is enough for turing-completeness, and not only that, but a programming language that is only partly mind-exploding to work in. It's not a pleasant programming experience, but it's closer to haskell than brainfuck.
+One fun property of this language is that the opaque and recursive values are all you get. There are no numbers, booleans, collection types, strings, or any other types of literals. This means that we have to build everything that we want.
 
 ## I/O
 In order to read the input from a file, we need to make it a type. To do this, I use a macro (LLM-written, as writing macros to read files is not the focus of this project) which reads the input file, and then converts it to a type. To avoid sneaking any extra processing into this macro, the type is a simple String, implemented via linked list, with each character as an opaque constant. This type ends up being comically large, as it recurses to a depth equal to the number of characters in the input file. For more on this, see the section about Compiler Limits.
