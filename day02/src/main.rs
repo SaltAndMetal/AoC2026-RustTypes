@@ -7,23 +7,23 @@ use input::Input;
 use utility::*;
 
 trait ColourToNumberT {type Out;}
-impl ColourToNumberT for CR {
-    type Out = BZero;
+impl ColourToNumberT for Cr {
+    type Out = N0;
 }
-impl ColourToNumberT for CO {
-    type Out = BOne;
+impl ColourToNumberT for Co {
+    type Out = N1;
 }
-impl ColourToNumberT for CY {
-    type Out = BTwo;
+impl ColourToNumberT for Cy {
+    type Out = N2;
 }
-impl ColourToNumberT for CG {
-    type Out = BThree;
+impl ColourToNumberT for Cg {
+    type Out = N3;
 }
-impl ColourToNumberT for CB {
-    type Out = BFour;
+impl ColourToNumberT for Cb {
+    type Out = N4;
 }
-impl ColourToNumberT for CV {
-    type Out = BFive;
+impl ColourToNumberT for Cv {
+    type Out = N5;
 }
 type ColourToNumber<X> = <X as ColourToNumberT>::Out;
 
@@ -41,9 +41,9 @@ type ColourStrToNumbers<X> = <X as ColourStrToNumbersT>::Out;
 
 trait PartOneSolutionT {type Out;}
 impl<NS> PartOneSolutionT for NS
-where NS: PartOneSolutionHT<BZero, BZero>
+where NS: PartOneSolutionHT<N0, N0>
 {
-    type Out = PartOneSolutionH<BZero, BZero, NS>;
+    type Out = PartOneSolutionH<N0, N0, NS>;
 }
 type PartOneSolution<NS> = <NS as PartOneSolutionT>::Out;
 
@@ -55,7 +55,7 @@ impl<C, P> PartOneSolutionHT<C, P> for E {
 impl<B, ZOr6, ZOr6N, ZOr6NC, ZOr6NCP, C, P, N, NS> PartOneSolutionHT<C, P> for Cons<N, NS>
 where N: CmpT<C>,
       Cmp<N, C>: IsRelationT<Greater, Out = B>,
-      B: IfElseT<BZero, BSix, Out = ZOr6>,
+      B: IfElseT<N0, N6, Out = ZOr6>,
       N: AddT<ZOr6, Out = ZOr6N>,
       ZOr6N: SubT<C, Out = ZOr6NC>,
       P: AddT<ZOr6NC, Out = ZOr6NCP>,
@@ -69,8 +69,8 @@ where N: CmpT<C>,
                 Add<N,
                     IfElse<
                         IsRelation<Cmp<N, C>, Greater>,
-                        BZero,
-                        BSix
+                        N0,
+                        N6
                     >
                 >,
             C>
@@ -80,41 +80,13 @@ where N: CmpT<C>,
 }
 type PartOneSolutionH<C, P, NS> = <NS as PartOneSolutionHT<C, P>>::Out;
 
-trait RemoveZerosT {type Out;}
-impl RemoveZerosT for E {
-    type Out = E;
-}
-impl<N, NS> RemoveZerosT for Cons<N, NS>
-    where N: IsZeroT,
-          Cons<N, NS>: RemoveZerosHT<IsZero<N>>
-{
-    type Out = RemoveZerosH<IsZero<N>, Cons<N, NS>>;
-}
-type RemoveZeros<NS> = <NS as RemoveZerosT>::Out;
-
-trait RemoveZerosHT<Z> {type Out;}
-impl<Z> RemoveZerosHT<Z> for E {
-    type Out = E;
-}
-impl<N, NS> RemoveZerosHT<True> for Cons<N, NS>
-where NS: RemoveZerosT
-{
-    type Out = RemoveZeros<NS>;
-}
-impl<N, NS> RemoveZerosHT<False> for Cons<N, NS>
-where NS: RemoveZerosT
-{
-    type Out = Cons<N, RemoveZeros<NS>>;
-}
-type RemoveZerosH<Z, NS> = <NS as RemoveZerosHT<Z>>::Out;
-
 trait MinNonZeroNumOrSixT {type Out;}
 impl<ZNS, Small, NS> MinNonZeroNumOrSixT for NS
-where NS: RemoveZerosT<Out = ZNS>,
+where NS: RemoveT<N0, Out = ZNS>,
       ZNS: ExtremeT<Lesser, Out = Small>,
-      Small: UnwrapOrT<BSix>
+      Small: UnwrapOrT<N6>
 {
-    type Out = UnwrapOr<Extreme<RemoveZeros<NS>, Lesser>, BSix>;
+    type Out = UnwrapOr<Extreme<Remove<N0, NS>, Lesser>, N6>;
 }
 type MinNonZeroNumOrSix<NS> = <NS as MinNonZeroNumOrSixT>::Out;
 
@@ -123,17 +95,17 @@ trait PartTwoSolutionT {type Out;}
 impl<MNS, SLNS, LSNSMNS, NS> PartTwoSolutionT for NS
 where NS: MinNonZeroNumOrSixT<Out = MNS>,
       NS: LenT,
-      BSix: MulT<Len<NS>, Out = SLNS>,
+      N6: MulT<Len<NS>, Out = SLNS>,
       SLNS: AddT<MNS, Out = LSNSMNS>,
-      LSNSMNS: SubT<BSix>
+      LSNSMNS: SubT<N6>
 {
     type Out =
         Sub<
             Add<
-                Mul<BSix, Len<NS>>,
+                Mul<N6, Len<NS>>,
                 MinNonZeroNumOrSix<NS>
         >,
-        BSix
+        N6
     >;
 }
 type PartTwoSolution<NS> = <NS as PartTwoSolutionT>::Out;

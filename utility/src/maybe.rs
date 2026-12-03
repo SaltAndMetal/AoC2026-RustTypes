@@ -62,16 +62,16 @@ impl<X> IsNothingT for Just<X> {
 }
 pub type IsNothing<X> = <X as IsNothingT>::Out;
 
-pub trait MaybeRemoveT<I> {type Out;}
-impl<I> MaybeRemoveT<I> for Nothing {
+pub trait MaybeBTreeRemoveT<I> {type Out;}
+impl<I> MaybeBTreeRemoveT<I> for Nothing {
     type Out = Nothing;
 }
-impl<T, I> MaybeRemoveT<I> for Just<T>
-where T: RemoveT<I>
+impl<T, I> MaybeBTreeRemoveT<I> for Just<T>
+where T: BTreeRemoveT<I>
 {
-    type Out = Just<Remove<T, I>>;
+    type Out = Just<BTreeRemove<T, I>>;
 }
-pub type MaybeRemove<T, I> = <T as MaybeRemoveT<I>>::Out;
+pub type MaybeBTreeRemove<T, I> = <T as MaybeBTreeRemoveT<I>>::Out;
 
 pub trait MaybeGetExtremeT<C> {type Out;}
 impl<C> MaybeGetExtremeT<C> for Nothing {

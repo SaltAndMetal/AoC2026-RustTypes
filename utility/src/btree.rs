@@ -59,21 +59,21 @@ pub type Put<T, I, X> = <T as PutT<I, X>>::Out;
 
 //Returns an updated tree
 //Fails silently at invalid path, returning original tree
-pub trait RemoveT<I> {type Out;}
-impl<U, L, R> RemoveT<E> for BTreeNode<U, L, R> {
+pub trait BTreeRemoveT<I> {type Out;}
+impl<U, L, R> BTreeRemoveT<E> for BTreeNode<U, L, R> {
     type Out = BTreeNode<Nothing, L, R>;
 }
-impl<U, N, L, R> RemoveT<Cons<B0, N>> for BTreeNode<U, L, R>
-where L: MaybeRemoveT<N>
+impl<U, N, L, R> BTreeRemoveT<Cons<B0, N>> for BTreeNode<U, L, R>
+where L: MaybeBTreeRemoveT<N>
 {
-    type Out = BTreeNode<U, MaybeRemove<L, N>, R>;
+    type Out = BTreeNode<U, MaybeBTreeRemove<L, N>, R>;
 }
-impl<U, N, L, R> RemoveT<Cons<B1, N>> for BTreeNode<U, L, R>
-where R: MaybeRemoveT<N>
+impl<U, N, L, R> BTreeRemoveT<Cons<B1, N>> for BTreeNode<U, L, R>
+where R: MaybeBTreeRemoveT<N>
 {
-    type Out = BTreeNode<U, L, MaybeRemove<R, N>>;
+    type Out = BTreeNode<U, L, MaybeBTreeRemove<R, N>>;
 }
-pub type Remove<T, I> = <T as RemoveT<I>>::Out;
+pub type BTreeRemove<T, I> = <T as BTreeRemoveT<I>>::Out;
 
 //Helper
 //Takes in 3 numbers, 3 indices, and a desired comparison C (greater or lesser)

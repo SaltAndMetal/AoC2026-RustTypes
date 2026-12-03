@@ -177,15 +177,39 @@ where N: DecT<Out = D>,
 }
 pub type MakeLengthH<N, Z, X> = <X as MakeLengthHT<N, Z>>::Out;
 
-pub type BZero     = Cons<B0, E>;
-pub type BOne      = Cons<B1, E>;
-pub type BTwo      = Cons<B0, Cons<B1, E>>;
-pub type BThree    = Cons<B1, Cons<B1, E>>;
-pub type BFour     = Cons<B0, Cons<B0, Cons<B1, E>>>;
-pub type BFive     = Cons<B1, Cons<B0, Cons<B1, E>>>;
-pub type BSix      = Cons<B0, Cons<B1, Cons<B1, E>>>;
-pub type BSeven    = Cons<B1, Cons<B1, Cons<B1, E>>>;
-pub type BEight    = Cons<B0, Cons<B0, Cons<B0, Cons<B1, E>>>>;
-pub type BNine     = Cons<B1, Cons<B0, Cons<B0, Cons<B1, E>>>>;
-pub type BTen      = Cons<B0, Cons<B1, Cons<B0, Cons<B1, E>>>>;
-pub type BHundred  = Cons<B0, Cons<B0, Cons<B1, Cons<B0, Cons<B0, Cons<B1, Cons<B1, E>>>>>>>;
+pub type N0    = Cons<B0, E>;
+pub type N1    = Cons<B1, E>;
+pub type N2    = Cons<B0, Cons<B1, E>>;
+pub type N3    = Cons<B1, Cons<B1, E>>;
+pub type N4    = Cons<B0, Cons<B0, Cons<B1, E>>>;
+pub type N5    = Cons<B1, Cons<B0, Cons<B1, E>>>;
+pub type N6    = Cons<B0, Cons<B1, Cons<B1, E>>>;
+pub type N7    = Cons<B1, Cons<B1, Cons<B1, E>>>;
+pub type N8    = Cons<B0, Cons<B0, Cons<B0, Cons<B1, E>>>>;
+pub type N9    = Cons<B1, Cons<B0, Cons<B0, Cons<B1, E>>>>;
+pub type N10   = Cons<B0, Cons<B1, Cons<B0, Cons<B1, E>>>>;
+
+pub type N48   = Cons<B0, Cons<B0, Cons<B0, Cons<B0, Cons<B1, Cons<B1, E>>>>>>;
+pub type N49   = Cons<B1, Cons<B0, Cons<B0, Cons<B0, Cons<B1, Cons<B1, E>>>>>>;
+pub type N50   = Cons<B0, Cons<B1, Cons<B0, Cons<B0, Cons<B1, Cons<B1, E>>>>>>;
+pub type N51   = Cons<B1, Cons<B1, Cons<B0, Cons<B0, Cons<B1, Cons<B1, E>>>>>>;
+pub type N52   = Cons<B0, Cons<B0, Cons<B1, Cons<B0, Cons<B1, Cons<B1, E>>>>>>;
+pub type N53   = Cons<B1, Cons<B0, Cons<B1, Cons<B0, Cons<B1, Cons<B1, E>>>>>>;
+pub type N54   = Cons<B0, Cons<B1, Cons<B1, Cons<B0, Cons<B1, Cons<B1, E>>>>>>;
+pub type N55   = Cons<B1, Cons<B1, Cons<B1, Cons<B0, Cons<B1, Cons<B1, E>>>>>>;
+pub type N56   = Cons<B0, Cons<B0, Cons<B0, Cons<B1, Cons<B1, Cons<B1, E>>>>>>;
+pub type N57   = Cons<B1, Cons<B0, Cons<B0, Cons<B1, Cons<B1, Cons<B1, E>>>>>>;
+
+pub type N98   = Cons<B0, Cons<B1, Cons<B0, Cons<B0, Cons<B0, Cons<B1, Cons<B1, E>>>>>>>;
+
+pub type N100  = Cons<B0, Cons<B0, Cons<B1, Cons<B0, Cons<B0, Cons<B1, Cons<B1, E>>>>>>>;
+
+pub type N103  = Cons<B1, Cons<B1, Cons<B1, Cons<B0, Cons<B0, Cons<B1, Cons<B1, E>>>>>>>;
+
+pub type N111  = Cons<B1, Cons<B1, Cons<B1, Cons<B1, Cons<B0, Cons<B1, Cons<B1, E>>>>>>>;
+
+pub type N114  = Cons<B0, Cons<B1, Cons<B0, Cons<B0, Cons<B1, Cons<B1, Cons<B1, E>>>>>>>;
+
+pub type N118  = Cons<B0, Cons<B1, Cons<B1, Cons<B0, Cons<B1, Cons<B1, Cons<B1, E>>>>>>>;
+
+pub type N121  = Cons<B1, Cons<B0, Cons<B0, Cons<B1, Cons<B1, Cons<B1, Cons<B1, E>>>>>>>;
