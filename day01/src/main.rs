@@ -1,4 +1,3 @@
-#![allow(dead_code)]
 #![recursion_limit = "32768"]
 
 mod input;
