@@ -56,11 +56,8 @@ pub fn input(ts: TokenStream) -> TokenStream {
         idents.push(Ident::new(name, lit.span()));
     }
 
-    let ty = idents
-        .iter()
-        .rev()
-        .fold(quote!(E), |acc, c| quote!(Cons<#c, #acc>));
-
+    let ends = idents.iter().map(|_| quote!(>));
+    let ty = quote!(#(Cons<#idents,)* E #(#ends)*);
     // Makes rustc track the file, so editing it triggers a rebuild.
     let path_str = path.to_string_lossy().into_owned();
 
