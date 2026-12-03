@@ -44,6 +44,12 @@ pub fn input(ts: TokenStream) -> TokenStream {
             '8' => "CEight",
             '9' => "CNine",
             '\n' => "CEndLine",
+            'r' => "CR",
+            'o' => "CO",
+            'y' => "CY",
+            'g' => "CG",
+            'b' => "CB",
+            'v' => "CV",
             _ => {
                 return syn::Error::new(
                     lit.span(),

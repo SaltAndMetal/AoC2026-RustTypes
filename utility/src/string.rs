@@ -13,6 +13,13 @@ pub struct CEight;
 pub struct CNine;
 pub struct CEndLine;
 
+pub struct CR;
+pub struct CO;
+pub struct CY;
+pub struct CG;
+pub struct CB;
+pub struct CV;
+
 //Converts a single character to an integer
 pub trait CharToIntT {type Out;}
 impl CharToIntT for CZero {

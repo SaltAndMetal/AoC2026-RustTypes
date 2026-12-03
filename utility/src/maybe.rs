@@ -10,6 +10,15 @@ impl<X> UnwrapT for Just<X> {
 }
 pub type Unwrap<X> = <X as UnwrapT>::Out;
 
+pub trait UnwrapOrT<B> {type Out;}
+impl<B> UnwrapOrT<B> for Nothing {
+    type Out = B;
+}
+impl<X, B> UnwrapOrT<B> for Just<X> {
+    type Out = X;
+}
+pub type UnwrapOr<X, B> = <X as UnwrapOrT<B>>::Out;
+
 pub trait MaybeConsT<X> {type Out;}
 impl<X> MaybeConsT<X> for Nothing {
     type Out = Nothing;

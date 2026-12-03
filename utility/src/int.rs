@@ -82,6 +82,42 @@ where
 }
 pub type Add<X, Y> = <X as AddT<Y>>::Out;
 
+//Negative numbers not supported yet
+pub trait SubT<X> {type Out;}
+impl<X> SubT<E> for X {
+    type Out = X;
+}
+impl<Y> SubT<Cons<B0, Y>> for E
+//This guard makes sure that the rest of Y can subtract from E
+//To prevent underflow
+where E: SubT<Y>
+{
+    type Out = E;
+}
+impl<X, Y> SubT<Cons<B0, Y>> for Cons<B0, X>
+where X: SubT<Y>
+{
+    type Out = Cons<B0, Sub<X, Y>>;
+}
+impl<X, Y> SubT<Cons<B0, Y>> for Cons<B1, X>
+where X: SubT<Y>
+{
+    type Out = Cons<B1, Sub<X, Y>>;
+}
+impl<X, Y> SubT<Cons<B1, Y>> for Cons<B0, X>
+where Y: IncT,
+      X: SubT<Inc<Y>>
+{
+    type Out = Cons<B1, Sub<X, Inc<Y>>>;
+}
+impl<X, Y> SubT<Cons<B1, Y>> for Cons<B1, X>
+where
+    X: SubT<Y>
+{
+    type Out = Cons<B0, Sub<X, Y>>;
+}
+pub type Sub<X, Y> = <X as SubT<Y>>::Out;
+
 pub trait MulT<X> {type Out;}
 impl<X> MulT<E> for X {
     type Out = Cons<B0, E>;
