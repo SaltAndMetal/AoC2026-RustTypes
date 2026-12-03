@@ -1,4 +1,1 @@
-use crate::*;
-use input_macro::input;
-
-input!("input");
+../../input.rs
